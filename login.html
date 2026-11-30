@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Biotech.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="pagina-login">
+
+  <header class="auth-topo">
+    <a href="index.html" class="logo">Biotech.</a>
+    <a href="index.html" class="auth-topo__voltar">Voltar ao início</a>
+  </header>
+
+  <main class="auth-pagina auth-pagina--estreita">
+
+    <!-- ===== FORMULÁRIO DE LOGIN ===== -->
+    <section class="painel" id="painel-login">
+      <p class="rotulo">Área do cliente</p>
+      <h1 class="auth-titulo">Entrar na sua conta</h1>
+      <p class="auth-subtitulo">Use o e-mail e a senha que você cadastrou.</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
+          <small class="erro" role="alert"></small>
+        </div>
+
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <div class="campo__senha">
+            <input type="password" id="login-senha" name="senha" autocomplete="current-password" placeholder="Sua senha">
+            <button type="button" class="ver-senha" data-alvo="login-senha" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+          <small class="erro" role="alert"></small>
+        </div>
+
+        <p class="erro-geral" id="login-erro-geral" role="alert" hidden></p>
+
+        <button type="submit" class="botao botao--escuro">Entrar</button>
+      </form>
+
+      <p class="auth-rodape">
+        Ainda não tem cadastro? <a href="cadastro.html">Escolher um plano</a>
+      </p>
+    </section>
+
+    <!-- ===== BOAS-VINDAS (aparece depois de entrar) ===== -->
+    <section class="painel" id="painel-bemvindo" hidden>
+      <p class="rotulo">Você está conectado</p>
+      <h1 class="auth-titulo" id="bemvindo-titulo">Olá!</h1>
+      <p class="auth-subtitulo" id="bemvindo-texto"></p>
+      <div class="acoes">
+        <a href="index.html" class="botao botao--escuro">Ir para o início</a>
+        <button type="button" class="botao botao--contorno-escuro" id="botao-sair">Sair</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

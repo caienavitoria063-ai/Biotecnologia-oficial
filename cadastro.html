@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro e pagamento | Biotech.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <header class="auth-topo">
+    <a href="index.html" class="logo">Biotech.</a>
+    <a href="login.html" class="auth-topo__voltar">Já tenho conta</a>
+  </header>
+
+  <main class="auth-pagina">
+
+    <div class="auth-grade">
+
+      <!-- ===== FORMULÁRIO ===== -->
+      <div id="area-form">
+        <p class="rotulo">Cadastro e pagamento</p>
+        <h1 class="auth-titulo">Comece a cuidar da sua plantação</h1>
+        <p class="auth-subtitulo">Escolha o plano, crie sua conta e informe a forma de pagamento.</p>
+
+        <form id="form-cadastro" novalidate>
+
+          <!-- 1. Plano -->
+          <fieldset class="bloco">
+            <legend><span class="bloco__num">1</span> Escolha seu plano</legend>
+
+            <div class="opcoes-plano">
+              <label class="opcao">
+                <input type="radio" name="plano" value="bronze">
+                <span class="opcao__corpo">
+                  <strong>Bronze</strong>
+                  <span>Até 3 hectares · 12 hastes</span>
+                  <em>R$ 149,90 / mês</em>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="radio" name="plano" value="prata">
+                <span class="opcao__corpo">
+                  <strong>Prata</strong>
+                  <span>Até 5 hectares · 20 hastes</span>
+                  <em>R$ 249,90 / mês</em>
+                </span>
+              </label>
+
+              <label class="opcao">
+                <input type="radio" name="plano" value="diamante">
+                <span class="opcao__corpo">
+                  <strong>Diamante</strong>
+                  <span>Monitoramento de até 10 hectares</span>
+                  <em>R$ 399,90 / mês</em>
+                </span>
+              </label>
+            </div>
+            <small class="erro erro--bloco" id="erro-plano" role="alert"></small>
+          </fieldset>
+
+          <!-- 2. Dados -->
+          <fieldset class="bloco">
+            <legend><span class="bloco__num">2</span> Seus dados</legend>
+
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Como está no seu documento">
+              <small class="erro" role="alert"></small>
+            </div>
+
+            <div class="grupo-2">
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
+                <small class="erro" role="alert"></small>
+              </div>
+              <div class="campo">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+                <small class="erro" role="alert"></small>
+              </div>
+            </div>
+
+            <div class="grupo-2">
+              <div class="campo">
+                <label for="senha">Senha</label>
+                <div class="campo__senha">
+                  <input type="password" id="senha" name="senha" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
+                  <button type="button" class="ver-senha" data-alvo="senha" aria-label="Mostrar senha">Mostrar</button>
+                </div>
+                <small class="erro" role="alert"></small>
+              </div>
+              <div class="campo">
+                <label for="senha2">Confirmar senha</label>
+                <div class="campo__senha">
+                  <input type="password" id="senha2" name="senha2" autocomplete="new-password" placeholder="Repita a senha">
+                  <button type="button" class="ver-senha" data-alvo="senha2" aria-label="Mostrar senha">Mostrar</button>
+                </div>
+                <small class="erro" role="alert"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Pagamento -->
+          <fieldset class="bloco">
+            <legend><span class="bloco__num">3</span> Forma de pagamento</legend>
+
+            <div class="abas-pagamento">
+              <label class="aba">
+                <input type="radio" name="pagamento" value="cartao" checked>
+                <span>Cartão</span>
+              </label>
+              <label class="aba">
+                <input type="radio" name="pagamento" value="pix">
+                <span>Pix</span>
+              </label>
+              <label class="aba">
+                <input type="radio" name="pagamento" value="boleto">
+                <span>Boleto</span>
+              </label>
+            </div>
+
+            <!-- Cartão -->
+            <div class="painel-pag" data-painel="cartao">
+              <div class="campo">
+                <label for="cartao-numero">Número do cartão</label>
+                <input type="text" id="cartao-numero" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                <small class="erro" role="alert"></small>
+              </div>
+              <div class="campo">
+                <label for="cartao-nome">Nome impresso no cartão</label>
+                <input type="text" id="cartao-nome" autocomplete="cc-name" placeholder="NOME SOBRENOME">
+                <small class="erro" role="alert"></small>
+              </div>
+              <div class="grupo-2">
+                <div class="campo">
+                  <label for="cartao-validade">Validade</label>
+                  <input type="text" id="cartao-validade" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA">
+                  <small class="erro" role="alert"></small>
+                </div>
+                <div class="campo">
+                  <label for="cartao-cvv">Código de segurança</label>
+                  <input type="text" id="cartao-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV">
+                  <small class="erro" role="alert"></small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pix -->
+            <div class="painel-pag" data-painel="pix" hidden>
+              <p class="aviso-pag">Ao finalizar, você recebe o QR Code do Pix para pagar a primeira mensalidade.</p>
+            </div>
+
+            <!-- Boleto -->
+            <div class="painel-pag" data-painel="boleto" hidden>
+              <p class="aviso-pag">Ao finalizar, você recebe o boleto da primeira mensalidade para pagar no banco ou no aplicativo.</p>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="botao botao--lima-escuro botao--cheio" id="botao-finalizar">Finalizar cadastro</button>
+          <p class="aviso-demo">Versão de demonstração: nenhuma cobrança é feita e os dados do cartão não são salvos.</p>
+        </form>
+      </div>
+
+      <!-- ===== RESUMO ===== -->
+      <aside class="resumo" aria-label="Resumo do pedido">
+        <p class="resumo__rotulo">Resumo</p>
+        <h2 class="resumo__plano" id="resumo-plano">Escolha um plano</h2>
+        <p class="resumo__capacidade" id="resumo-capacidade">Selecione uma das opções ao lado.</p>
+
+        <div class="resumo__linha">
+          <span>Mensalidade</span>
+          <strong id="resumo-preco">—</strong>
+        </div>
+        <div class="resumo__linha resumo__linha--total">
+          <span>Total hoje</span>
+          <strong id="resumo-total">—</strong>
+        </div>
+        <p class="resumo__nota">Cobrança mensal recorrente.</p>
+      </aside>
+
+    </div>
+
+    <!-- ===== SUCESSO ===== -->
+    <section class="painel painel--sucesso" id="area-sucesso" hidden>
+      <p class="rotulo">Cadastro concluído</p>
+      <h1 class="auth-titulo" id="sucesso-titulo">Tudo certo!</h1>
+      <p class="auth-subtitulo" id="sucesso-texto"></p>
+      <div class="acoes">
+        <a href="login.html" class="botao botao--escuro">Entrar na minha conta</a>
+        <a href="index.html" class="botao botao--contorno-escuro">Voltar ao início</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

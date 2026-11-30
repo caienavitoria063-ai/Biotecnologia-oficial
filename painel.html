@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu painel | Biotech.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+  <header class="barra">
+    <div class="barra__interno">
+      <a href="painel.html" class="logo">Biotech.</a>
+      <nav class="barra__menu" aria-label="Seções do painel">
+        <a href="#plantacao">Minha plantação</a>
+        <a href="#solos">Solos</a>
+        <a href="#irrigacao">Irrigação</a>
+        <a href="#historico">Histórico</a>
+        <button type="button" class="botao botao--escuro botao--pequeno" id="botao-sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MINHA PLANTAÇÃO (faixa verde com foto) ===== -->
+  <section class="hero" id="plantacao">
+    <div class="saudacao">
+      <div>
+        <p class="rotulo">Painel Biotech</p>
+        <h1 class="saudacao__titulo">Olá, <span id="nome-cliente">cliente</span>!</h1>
+        <p class="saudacao__texto">Acompanhe sua plantação, seus solos e a irrigação.</p>
+      </div>
+      <div class="plano-atual">
+        <span>Seu plano</span>
+        <strong id="plano-atual">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <main class="pagina">
+
+    <div class="indicadores">
+      <article class="indicador">
+        <span class="indicador__icone" aria-hidden="true">🌱</span>
+        <div><p>Solos monitorados</p><strong id="ind-solos">0</strong></div>
+      </article>
+      <article class="indicador">
+        <span class="indicador__icone" aria-hidden="true">💧</span>
+        <div><p>Irrigação</p><strong id="ind-irrigacao">—</strong></div>
+      </article>
+      <article class="indicador">
+        <span class="indicador__icone" aria-hidden="true">🔔</span>
+        <div><p>Alertas</p><strong id="ind-alertas">0</strong></div>
+      </article>
+      <article class="indicador">
+        <span class="indicador__icone" aria-hidden="true">📊</span>
+        <div><p>Status da plantação</p><strong id="ind-status">—</strong></div>
+      </article>
+    </div>
+
+    <!-- ===== SOLOS ===== -->
+    <section class="cartao" id="solos">
+      <div class="cartao__topo">
+        <div>
+          <p class="rotulo">Monitoramento</p>
+          <h2 class="cartao__titulo">Seus solos</h2>
+        </div>
+        <button type="button" class="botao botao--escuro botao--pequeno" id="botao-add-solo">+ Adicionar solo</button>
+      </div>
+      <ul class="lista-solos" id="lista-solos"></ul>
+      <p class="nota" id="nota-limite" hidden></p>
+    </section>
+
+    <!-- ===== RECURSOS DO PLANO ===== -->
+    <section id="recursos">
+      <p class="rotulo">Recursos disponíveis</p>
+      <h2 class="secao__titulo">Recursos do seu plano</h2>
+      <ul class="recursos" id="lista-recursos"></ul>
+    </section>
+
+    <!-- ===== IRRIGAÇÃO ===== -->
+    <section class="cartao" id="irrigacao">
+      <p class="rotulo">Irrigação</p>
+      <h2 class="cartao__titulo">Controle da irrigação</h2>
+      <p class="cartao__texto">Acompanhe e controle a irrigação da sua plantação.</p>
+
+      <div class="irrigacao">
+        <div class="irrigacao__status">
+          <span aria-hidden="true">💧</span>
+          <div>
+            <p>Status da irrigação</p>
+            <strong id="irrigacao-status">Sistema ativo</strong>
+          </div>
+        </div>
+        <button type="button" class="botao botao--escuro" id="botao-irrigar">Iniciar irrigação</button>
+      </div>
+      <p class="nota" id="irrigacao-nota" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== HISTÓRICO ===== -->
+    <section class="cartao" id="historico">
+      <p class="rotulo">Histórico</p>
+      <h2 class="cartao__titulo">Últimas irrigações</h2>
+      <ul class="historico" id="lista-historico"></ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__interno">
+      <span class="logo">Biotech.</span>
+      <p>Tecnologia que cultiva o futuro.</p>
+      <small>© 2026 Biotech</small>
+    </div>
+  </footer>
+
+  <script src="painel.js"></script>
+</body>
+</html>

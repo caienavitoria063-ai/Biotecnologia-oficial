@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | Biotech.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="barra">
+    <div class="barra__interno">
+      <div class="barra__marca">
+        <a href="admin.html" class="logo">Biotech.</a>
+        <span class="selo">Administração</span>
+      </div>
+      <nav class="barra__menu" aria-label="Seções">
+        <a href="#vendas">Vendas</a>
+        <a href="#uso">Uso</a>
+        <a href="#clientes">Clientes</a>
+        <span class="barra__email" id="admin-email"></span>
+        <button type="button" class="botao botao--lima botao--pequeno" id="botao-sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="topo-admin">
+    <div class="topo-admin__interno">
+      <div>
+        <p class="rotulo">Visão geral</p>
+        <h1 class="topo-admin__titulo">Painel administrativo</h1>
+        <p class="topo-admin__texto">Acompanhe as vendas e o uso da plataforma pelos clientes.</p>
+      </div>
+      <div class="controles">
+        <label class="controle">
+          <span>Período</span>
+          <select id="filtro-periodo">
+            <option value="3">Últimos 3 meses</option>
+            <option value="6" selected>Últimos 6 meses</option>
+            <option value="12">Últimos 12 meses</option>
+          </select>
+        </label>
+        <button type="button" class="botao botao--contorno botao--pequeno" id="botao-exportar">Exportar clientes (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="pagina">
+
+    <!-- ===== VENDAS ===== -->
+    <section id="vendas">
+      <h2 class="secao__titulo">Vendas</h2>
+
+      <div class="kpis">
+        <article class="kpi">
+          <p>Receita mensal</p>
+          <strong id="kpi-receita">—</strong>
+          <small id="kpi-receita-delta"></small>
+        </article>
+        <article class="kpi">
+          <p>Clientes ativos</p>
+          <strong id="kpi-clientes">—</strong>
+          <small id="kpi-clientes-nota"></small>
+        </article>
+        <article class="kpi">
+          <p>Novos clientes no período</p>
+          <strong id="kpi-novos">—</strong>
+          <small id="kpi-novos-nota"></small>
+        </article>
+        <article class="kpi">
+          <p>Ticket médio</p>
+          <strong id="kpi-ticket">—</strong>
+          <small>por cliente / mês</small>
+        </article>
+      </div>
+
+      <div class="grade grade--2-1">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Receita recorrente por mês</h3>
+          <p class="cartao__texto">Soma das mensalidades dos clientes ativos ao fim de cada mês (R$).</p>
+          <div class="grafico" id="graf-receita"></div>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Receita por plano</h3>
+          <p class="cartao__texto">Participação de cada plano na receita mensal.</p>
+          <div class="grafico grafico--rosca" id="graf-planos"></div>
+          <ul class="legenda" id="legenda-planos"></ul>
+        </article>
+      </div>
+
+      <div class="grade grade--1-1">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Novos clientes por mês</h3>
+          <p class="cartao__texto">Cadastros concluídos em cada mês.</p>
+          <div class="grafico" id="graf-novos"></div>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Formas de pagamento</h3>
+          <p class="cartao__texto">Como os clientes escolheram pagar.</p>
+          <ul class="hbarras" id="lista-pagamento"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== USO ===== -->
+    <section id="uso">
+      <h2 class="secao__titulo">Uso da plataforma</h2>
+
+      <div class="kpis">
+        <article class="kpi">
+          <p>Clientes ativos (7 dias)</p>
+          <strong id="uso-ativos">—</strong>
+          <small id="uso-ativos-nota"></small>
+        </article>
+        <article class="kpi">
+          <p>Irrigações (30 dias)</p>
+          <strong id="uso-irrigacoes">—</strong>
+          <small>acionadas pelo painel</small>
+        </article>
+        <article class="kpi">
+          <p>Alertas emitidos (7 dias)</p>
+          <strong id="uso-alertas">—</strong>
+          <small>solos abaixo de 40%</small>
+        </article>
+        <article class="kpi">
+          <p>Umidade média dos solos</p>
+          <strong id="uso-umidade">—</strong>
+          <small>todas as hastes</small>
+        </article>
+      </div>
+
+      <div class="grade grade--2-1">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Irrigações por dia</h3>
+          <p class="cartao__texto">Últimos 30 dias, planos Prata e Diamante.</p>
+          <div class="grafico" id="graf-irrigacoes"></div>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Engajamento por plano</h3>
+          <p class="cartao__texto">Clientes que acessaram nos últimos 7 dias.</p>
+          <ul class="hbarras" id="lista-engajamento"></ul>
+        </article>
+      </div>
+
+      <div class="grade grade--1-1">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Acessos por hora do dia</h3>
+          <p class="cartao__texto">Quando os clientes mais usam o aplicativo.</p>
+          <div class="grafico" id="graf-horas"></div>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Recursos mais usados</h3>
+          <p class="cartao__texto">Adoção entre os clientes que têm o recurso.</p>
+          <ul class="hbarras" id="lista-recursos"></ul>
+        </article>
+      </div>
+
+      <div class="grade grade--1-1">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Status das hastes</h3>
+          <p class="cartao__texto">Sensores instalados nas plantações dos clientes.</p>
+          <div class="grafico grafico--rosca" id="graf-hastes"></div>
+          <ul class="legenda" id="legenda-hastes"></ul>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Clientes por cidade · São Paulo</h3>
+          <p class="cartao__texto">Municípios paulistas, do maior para o menor valor da produção agrícola.</p>
+          <ul class="hbarras" id="lista-cidades"></ul>
+        </article>
+      </div>
+
+      <div class="grade grade--1-2">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Hortaliças folhosas e frutos</h3>
+          <p class="cartao__texto">Produtos cultivados pelos clientes.</p>
+          <h4 class="grupo-titulo">Folhosas</h4>
+          <ul class="hbarras" id="lista-folhosas"></ul>
+          <h4 class="grupo-titulo">Frutos</h4>
+          <ul class="hbarras" id="lista-frutos"></ul>
+        </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Ocorrências recentes</h3>
+          <p class="cartao__texto">Alertas e eventos registrados pelo sistema.</p>
+          <div class="tabela-rolagem">
+            <table class="tabela tabela--menor">
+              <thead>
+                <tr><th>Quando</th><th>Cliente</th><th>Evento</th><th>Gravidade</th><th>Situação</th></tr>
+              </thead>
+              <tbody id="tabela-ocorrencias"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CLIENTES ===== -->
+    <section class="cartao" id="clientes">
+      <div class="cartao__topo">
+        <div>
+          <h2 class="secao__titulo">Clientes recentes</h2>
+          <p class="cartao__texto" id="clientes-total"></p>
+        </div>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr><th>Cliente</th><th>Cidade</th><th>Cultura</th><th>Plano</th><th>Pagamento</th><th>Mensalidade</th><th>Cadastro</th></tr>
+          </thead>
+          <tbody id="tabela-clientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__interno">
+      <span class="logo">Biotech.</span>
+      <p>Área restrita à equipe Biotech.</p>
+      <small>© 2026 Biotech</small>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>
